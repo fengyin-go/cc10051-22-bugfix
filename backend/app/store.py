@@ -16,7 +16,8 @@ class Store:
         }
 
     def module_names(self) -> list[str]:
-        return sorted(self._tables)
+        # quality_check_* 是质量域内部审计表，不是第 21~23 个业务模块。
+        return sorted(name for name in self._tables if not name.startswith("quality_check_"))
 
     def rows(self, module: str) -> list[dict[str, Any]]:
         return self._tables.setdefault(module, [])

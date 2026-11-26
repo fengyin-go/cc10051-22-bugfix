@@ -13,7 +13,7 @@
         <span class="head-desc">覆盖主数据抽取、标准化清洗、去重合并、金记录发布与下游订阅分发的治理平台</span>
         <span class="head-user">当前值班：数据工程组</span>
       </header>
-      <RouterView />
+      <RouterView :key="$route.path" />
     </main>
   </div>
 </template>

@@ -16,11 +16,82 @@ export async function listEntries(
 
 export async function createEntry(
   key: string,
-  values: Record<string, string>,
-): Promise<ActionResult> {
+  values: Record<string, unknown>,
+): Promise<ActionResult & { entry?: EntryRow }> {
   const response = await request(`/api/${key}`, {
     method: 'POST',
     body: JSON.stringify({ values }),
+  })
+  return await response.json()
+}
+
+export async function updateEntry(
+  key: string,
+  id: number,
+  values: Record<string, unknown>,
+): Promise<ActionResult & { entry?: EntryRow }> {
+  const response = await request(`/api/${key}/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify({ values }),
+  })
+  return await response.json()
+}
+
+export type QualityPayload = Record<string, unknown>
+
+export async function trialQualityRule(id: number, payload: QualityPayload) {
+  const response = await request(`/api/quality_rule/${id}/trial`, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+  return await response.json()
+}
+
+export async function startQualityRun(id: number, payload: QualityPayload) {
+  const response = await request(`/api/quality_rule/${id}/runs`, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+  return await response.json()
+}
+
+export async function continueQualityRun(runId: number, payload: QualityPayload) {
+  const response = await request(`/api/quality-runs/${runId}/batches`, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+  return await response.json()
+}
+
+export async function getQualityRun(runId: number) {
+  const response = await request(`/api/quality-runs/${runId}`)
+  if (!response.ok) throw new Error('检查轮次读取失败')
+  return await response.json()
+}
+
+export async function getQualityReportDetail(id: number) {
+  const response = await request(`/api/quality_result/${id}/detail`)
+  if (!response.ok) throw new Error('质量报告详情读取失败')
+  return await response.json()
+}
+
+export async function recomputeQualityReport(id: number) {
+  const response = await request(`/api/quality_result/${id}/recompute`, { method: 'POST' })
+  return await response.json()
+}
+
+export async function createReportFromRun(runId: number) {
+  const response = await request('/api/quality_result/from-run', {
+    method: 'POST',
+    body: JSON.stringify({ run_id: runId }),
+  })
+  return await response.json()
+}
+
+export async function createReportFromBatch(batchId: number) {
+  const response = await request('/api/quality_result/from-batch', {
+    method: 'POST',
+    body: JSON.stringify({ batch_id: batchId }),
   })
   return await response.json()
 }

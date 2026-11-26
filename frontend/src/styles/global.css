@@ -70,3 +70,19 @@ body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .analysis-chart { display: flex; align-items: flex-end; gap: 8px; height: 160px; padding: 12px 0; }
 .analysis-bar { flex: 1; border-radius: 4px 4px 0 0; background: var(--brand); min-width: 24px; position: relative; transition: height 0.4s; }
 .analysis-bar span { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--muted); white-space: nowrap; }
+/* 质量阈值、检查批次与报告详情 */
+.quality-toolbar { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+.quality-toolbar label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.quality-toolbar input { padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; min-width: 220px; }
+.toolbar-message { font-size: 13px; color: #344054; }
+.quality-context-cell { min-width: 220px; max-width: 300px; font-size: 12px; line-height: 1.6; }
+.threshold-hint { display: block; color: #475467; font-size: 12px; line-height: 1.5; margin-top: 4px; }
+.threshold-hint span { display: block; margin-top: 2px; }
+.muted-text { color: var(--muted); }
+.pass-text { color: #067647; }
+.invalid-text, .hit-text { color: #b42318; }
+.warning-text { color: #b54708; }
+.ok-text { color: #067647; }
+.modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.modal-head h3 { margin: 0; }
+.table-scroll { overflow-x: auto; }
